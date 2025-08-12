@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebRTC Test</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<body>
+    <h1>WebRTC P2P Chat Test</h1>
+    
+    <div id="status" class="status disconnected">
+        Status: Disconnected
+    </div>
+    
+    <div>
+        <p>Your ID: <span id="myId">Not connected</span></p>
+        <input type="text" id="targetId" placeholder="Enter peer ID to connect">
+        <button onclick="window.musicApp.connect()">Connect</button>
+    </div>
+
+    <!-- Chat Section -->
+    <div style="margin-top: 20px;">
+        <h3>Chat Messages:</h3>
+        <div id="chatMessages" style="border: 1px solid #ccc; height: 200px; overflow-y: auto; padding: 10px; background-color: #f9f9f9; margin-bottom: 10px;">
+            <div style="color: #666;">Connect to start chatting...</div>
+        </div>
+        
+        <div>
+            <input type="text" id="messageInput" placeholder="Type a message..." disabled style="width: 300px; padding: 5px;">
+            <button onclick="window.musicApp.sendMessage()" id="sendBtn" disabled>Send</button>
+        </div>
+    </div>
+
+    <!-- Audio Streaming Section -->
+    <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+        <h3>Audio File Streaming:</h3>
+        
+        <div>
+            <input type="file" id="audioFile" accept="audio/*" onchange="window.musicApp.handleFileSelect()">
+            <button onclick="window.musicApp.streamAudio()" id="streamBtn" disabled>Stream Audio</button>
+        </div>
+        
+        <div id="fileInfo" style="margin: 10px 0; color: #666;">
+            No file selected
+        </div>
+        
+        <div id="streamProgress" style="margin: 10px 0;">
+            <!-- Progress info will go here -->
+        </div>
+        
+        <div>
+            <h4>Received Audio:</h4>
+            <audio id="audioPlayer" controls style="width: 100%; margin: 10px 0;" disabled>
+                Your browser doesn't support audio playback.
+            </audio>
+        </div>
+    </div>
+
+    <!-- Media Library Section -->
+    <div style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+        <h3>Shared Media Library:</h3>
+        
+        <div>
+            <input type="file" id="mediaFiles" accept="audio/*" multiple onchange="window.musicApp.handleMediaFilesSelect()">
+            <label for="mediaFiles" style="margin-left: 10px;">Select multiple audio files to share</label>
+        </div>
+        
+        <div id="libraryStatus" style="margin: 10px 0; color: #666;">
+            No files selected for sharing
+        </div>
+        
+        <div id="localFilesList" style="margin: 10px 0; border: 1px solid #ccc; height: 100px; overflow-y: auto; padding: 10px; background-color: #f9f9f9;">
+            Select files above to build your shared library
+        </div>
+    </div>
+
+    <div style="margin-top: 10px;">
+        <button onclick="window.musicApp.shareFileList()" id="shareBtn" disabled>Share My Files</button>
+        <button onclick="window.musicApp.requestFileList()" id="requestBtn" disabled>Get Peer's Files</button>
+    </div>
+    
+    <div style="margin-top: 10px;">
+        <h4>Peer's Available Files:</h4>
+        <div id="remoteFilesList" style="border: 1px solid #ccc; height: 100px; overflow-y: auto; padding: 10px; background-color: #f0f8ff;">
+            Connect and request peer's files to see what's available
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js">
+    </script>
+    <script type="module" src="js/main.js"></script>
+    <script>
+        
+    </script>
+</body>
+</body>
+</html>

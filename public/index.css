@@ -1,0 +1,4 @@
+body { font-family: Arial, sans-serif; padding: 20px; }
+.status { padding: 10px; margin: 10px 0; border-radius: 4px; }
+.connected { background-color: #d4edda; }
+.disconnected { background-color: #f8d7da; }
